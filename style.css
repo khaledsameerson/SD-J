@@ -1,0 +1,233 @@
+:root {
+    --burgundy: #6B0F1A;
+    --burgundy-light: #9B2230;
+    --burgundy-dark: #4A0810;
+    --offwhite: #FDFBF7;
+    --text-color: #332A2B;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lora', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--offwhite);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background-image: url('assets/burgundy_silk.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--offwhite);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(107, 15, 26, 0.4); /* Burgundy tint overlay */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 4rem;
+    background: rgba(253, 251, 247, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(253, 251, 247, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.scroll-indicator {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.arrow {
+    width: 2px;
+    height: 40px;
+    background-color: var(--offwhite);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Memory Sections */
+.memory-section {
+    padding: 6rem 2rem;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.memory-section.reverse .container {
+    flex-direction: row-reverse;
+}
+
+.text-content {
+    flex: 1;
+}
+
+.text-content h3 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--burgundy);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.text-content h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background-color: var(--burgundy-light);
+}
+
+.text-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.image-content {
+    flex: 1;
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(107, 15, 26, 0.15);
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.image-content:hover img {
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background-color: var(--burgundy-dark);
+    color: var(--offwhite);
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+footer p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+footer .signature {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-style: italic;
+    color: #e0d0d2;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.3s; }
+.delay-2 { transition-delay: 0.6s; }
+
+.slide-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition: opacity 1.2s ease, clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+}
+
+@media (max-width: 768px) {
+    .container, .memory-section.reverse .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .text-content h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .hero-content {
+        padding: 2rem;
+    }
+    .hero h1 { font-size: 2.5rem; }
+    .hero h2 { font-size: 2rem; }
+}
